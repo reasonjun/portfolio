@@ -1,28 +1,61 @@
-import { ModeToggle } from "@/components/mode-toggle";
+import Link from "next/link";
+import MobileNav from "@/components/mobile-nav";
+import { SheetClose } from "@/components/ui/sheet";
+import { PROFILE } from "@/data/profile";
 
 const navItems = [
-  { label: "소개", href: "#about" },
-  { label: "기술", href: "#skills" },
-  { label: "프로젝트", href: "#projects" },
-  { label: "경력", href: "#experience" },
+  { label: "기술", href: "/#skills" },
+  { label: "프로젝트", href: "/#case-studies" },
+  { label: "경력", href: "/#experience" },
 ];
+
+const contactItem = { label: "연락하기", href: "/#contact" };
+
+const NavLink = ({
+  item,
+  onClick,
+}: {
+  item: { label: string; href: string };
+  onClick?: () => void;
+}) => (
+  <Link
+    href={item.href}
+    onClick={onClick}
+    className="px-3 py-2.5 text-base font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+  >
+    {item.label}
+  </Link>
+);
+
+const DesktopNav = () => (
+  <div className="hidden md:col-start-1 md:flex md:gap-2 md:-ml-3">
+    {navItems.map((item) => (
+      <NavLink key={item.label} item={item} />
+    ))}
+  </div>
+);
 
 const Navbar = () => {
   return (
-    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b shadow-sm supports-[backdrop-filter]:bg-background/60">
-      <div className="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
-        <div className="flex space-x-8">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-2 rounded-md hover:bg-accent"
-            >
-              {item.label}
-            </a>
+    <nav
+      aria-label="주 메뉴"
+      className="sticky top-0 z-50 h-[var(--navbar-height)] bg-background"
+    >
+      <div className="mx-auto grid h-full max-w-5xl grid-cols-[1fr_auto_1fr] items-center px-6">
+        <DesktopNav />
+        <MobileNav>
+          {[...navItems, contactItem].map((item) => (
+            <SheetClose key={item.label} asChild>
+              <NavLink item={item} />
+            </SheetClose>
           ))}
-        </div>
-        <ModeToggle />
+        </MobileNav>
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="col-start-3 justify-self-end bg-primary px-4 py-2.5 text-base font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {contactItem.label}
+        </a>
       </div>
     </nav>
   );
