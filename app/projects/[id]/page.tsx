@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackLink } from "@/components/back-link";
 import { CaseStudyBody } from "@/components/case-study/case-study-body";
-import Navbar from "@/components/portfolio/navbar";
+import { PROFILE } from "@/data/profile";
 import { getCaseStudies, getCaseStudyById } from "@/lib/projects";
 
 export const dynamicParams = false;
@@ -19,22 +19,23 @@ export const generateMetadata = async ({
 }: CaseStudyPageProps): Promise<Metadata> => {
   const { id } = await params;
   const project = getCaseStudyById(id);
+  if (!project) return {};
 
+  const description = project.caseStudy.summary;
+
+  // 사이트는 noindex라 검색 결과에는 나오지 않는다. 링크 공유 미리보기(og:*)가 이 값을 쓴다.
+  // 페이지의 openGraph는 레이아웃의 openGraph를 통째로 대체하므로 type·locale도 다시 적는다.
   return {
-    title: project
-      ? `${project.title} | 이성준 포트폴리오`
-      : "이성준 포트폴리오",
+    title: project.title,
+    description,
+    openGraph: {
+      title: `${project.title} | ${PROFILE.siteName}`,
+      description,
+      type: "article",
+      locale: "ko_KR",
+    },
   };
 };
-
-const BackLink = ({ href, children }: { href: string; children: string }) => (
-  <Link
-    href={href}
-    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-  >
-    {children}
-  </Link>
-);
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { id } = await params;
@@ -43,14 +44,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   if (!project) notFound();
 
   return (
-    <div className="min-h-svh bg-background">
-      <Navbar />
-
-      <main className="max-w-3xl mx-auto px-6 py-12 space-y-10">
-        <BackLink href="/">← 메인으로</BackLink>
-        <CaseStudyBody project={project} />
-        <BackLink href="/archive/">전체 프로젝트 보기</BackLink>
-      </main>
+    <div className="py-12 space-y-10">
+      <BackLink href="/archive/">전체 프로젝트</BackLink>
+      <CaseStudyBody project={project} />
+      <BackLink href="/archive/">전체 프로젝트</BackLink>
     </div>
   );
 }
