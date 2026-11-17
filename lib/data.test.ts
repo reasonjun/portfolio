@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { EXPERIENCES_DATA } from "@/data/experiences";
 import { PROFILE } from "@/data/profile";
+import { HOME_PROJECT_IDS, PDF_CHUNK_IDS } from "@/data/project-lists";
 import { PROJECTS_DATA } from "@/data/projects";
 import {
   getArchiveRows,
   getCaseStudies,
-  getExportProjects,
   getHomeProjects,
+  getPdfChunks,
 } from "./projects";
 
 describe("프로젝트 데이터", () => {
@@ -22,19 +23,16 @@ describe("프로젝트 데이터", () => {
     ]);
   });
 
-  it("홈 대표 프로젝트 6개가 임팩트순으로 나온다", () => {
-    expect(getHomeProjects().map((project) => project.id)).toEqual([
-      "enterprise-legal-management",
-      "ip-management-system",
-      "external-settlement-system",
-      "wysiwyg-editor",
-      "tactile-graphics-editor",
-      "design-system",
-    ]);
+  it("홈 목록은 사례가 있는 프로젝트만 중복 없이 가리킨다", () => {
+    expect(() => getHomeProjects()).not.toThrow();
+    expect(new Set(HOME_PROJECT_IDS).size, HOME_PROJECT_IDS.join(", ")).toBe(
+      HOME_PROJECT_IDS.length,
+    );
   });
 
-  it("사람인 사례는 homeOrder가 없어 홈에는 없고 PDF에는 마지막으로 실린다", () => {
-    expect(getExportProjects().at(-1)?.id).toBe("ats-monitoring-system");
+  it("PDF 목록의 덩어리는 모두 실을 수 있다", () => {
+    expect(() => getPdfChunks()).not.toThrow();
+    expect(getPdfChunks().map(({ chunk }) => chunk.id)).toEqual(PDF_CHUNK_IDS);
   });
 
   it("아카이브는 전체 프로젝트 18개를 담는다", () => {
@@ -53,14 +51,14 @@ describe("프로젝트 데이터", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("법무관리 프로젝트의 문제에 배포와 인증 흐름 도식이 연결되어 있다", () => {
+  it("법무관리 프로젝트의 덩어리에 배포와 인증 흐름 도식이 연결되어 있다", () => {
     const legal = getCaseStudies().find(
       (project) => project.id === "enterprise-legal-management",
     );
-    const diagramIds = legal?.caseStudy.problems.flatMap((problem) =>
-      problem.visual?.type === "diagram" ? [problem.visual.id] : [],
+    const figureIds = legal?.caseStudy.chunks.flatMap((chunk) =>
+      chunk.figure ? [chunk.id] : [],
     );
-    expect(diagramIds).toEqual([
+    expect(figureIds).toEqual([
       "blue-green-deploy",
       "bff-auth-flow",
       "msw-mock-switch",
@@ -97,9 +95,9 @@ describe("경력 데이터", () => {
     ).not.toContain("프런트엔드");
   });
 
-  it("닷 경력에 초기 로딩 60초 → 1초와 측정 조건이 있다", () => {
+  it("닷 경력에 초기 로딩 1분 이상 → 1초와 측정 조건이 있다", () => {
     const dot = EXPERIENCES_DATA.find((experience) => experience.id === "dot");
-    const loading = dot?.duties.find((duty) => duty.includes("60초 → 1초"));
+    const loading = dot?.duties.find((duty) => duty.includes("1분 이상 → 1초"));
     expect(loading).toContain("캐시 비운 첫 접속");
     expect(loading).toContain("운영 환경 기준");
   });

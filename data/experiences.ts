@@ -29,6 +29,7 @@ export const EXPERIENCES_DATA: Experience[] = [
       "TypeScript",
       "React",
       "Next.js",
+      "Vue 3",
       "TanStack Query",
       "Docker",
       "Nginx",
@@ -44,7 +45,7 @@ export const EXPERIENCES_DATA: Experience[] = [
     tagline:
       "에이전시 외주로 글로벌 가전 브랜드 프로모션 라이브 방송 페이지 개발",
     duties: [
-      "방송마다 PHP 페이지를 복사해 쓰던 구조를 Next.js 모노레포(앱 6개·공유 패키지 4개)로 전환",
+      "방송마다 PHP 페이지를 복사해 쓰던 구조를 Next.js 모노레포(앱 여섯 개·공유 패키지 네 개)로 전환",
       "사전알림·기대평을 운영자가 직접 확인하는 백오피스 화면 개발",
       "Docker·AWS ECS 롤링 배포 구성",
     ],
@@ -74,7 +75,7 @@ export const EXPERIENCES_DATA: Experience[] = [
     tagline: "시각장애인을 위한 점자 디스플레이·접근성 서비스를 만드는 회사",
     duties: [
       "Vue 3 / TypeScript 기반 사내 웹 서비스 프론트엔드 아키텍처 설계",
-      "초기 로딩 60초 → 1초 단축(번들 분할·컴포넌트 지연 로딩·CDN/인프라 개선, 캐시 비운 첫 접속·운영 환경 기준)",
+      "초기 로딩 1분 이상 → 1초 단축(운영 빌드 설정 수정·번들 분할·컴포넌트 지연 로딩·CDN/인프라 개선, 캐시 비운 첫 접속·운영 환경 기준)",
       "다국어(i18n) 지원 구조 설계·운영과 웹 접근성(WCAG) 대응",
       "코드 컨벤션·리뷰 프로세스, Git 브랜치 전략 운영",
       "일부 프로젝트에서 Java/Spring Boot 기반 API 개발까지 담당",
