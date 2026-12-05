@@ -6,12 +6,13 @@ import { PROJECTS_DATA } from "@/data/projects";
 import {
   getArchiveRows,
   getCaseStudies,
+  getCaseStudyById,
   getHomeProjects,
   getPdfChunks,
 } from "./projects";
 
 describe("프로젝트 데이터", () => {
-  it("사례가 있는 프로젝트 8개가 데이터 순서대로 있다", () => {
+  it("사례가 있는 프로젝트 9개가 데이터 순서대로 있다", () => {
     expect(getCaseStudies().map((project) => project.id)).toEqual([
       "enterprise-legal-management",
       "external-settlement-system",
@@ -20,6 +21,7 @@ describe("프로젝트 데이터", () => {
       "design-system",
       "wysiwyg-editor",
       "tactile-graphics-editor",
+      "water-sewage-management",
       "web-based-mes",
     ]);
   });
@@ -36,8 +38,39 @@ describe("프로젝트 데이터", () => {
     expect(getPdfChunks().map(({ chunk }) => chunk.id)).toEqual(PDF_CHUNK_IDS);
   });
 
-  it("아카이브는 전체 프로젝트 18개를 담는다", () => {
-    expect(getArchiveRows()).toHaveLength(18);
+  it("아카이브는 전체 프로젝트 16개를 담는다", () => {
+    expect(getArchiveRows()).toHaveLength(16);
+  });
+
+  const water = getCaseStudyById("water-sewage-management");
+
+  it("상·하수도 프로젝트는 정해 둔 이름·기간·팀을 쓴다", () => {
+    expect(water).toMatchObject({
+      title: "상·하수도 운영관리 시스템",
+      period: "2019. 02.~2022. 07.",
+      company: "(주)이노데일",
+      caseStudy: { team: "프론트엔드·백엔드 6" },
+    });
+  });
+
+  it("상·하수도 프로젝트의 사례 순서", () => {
+    expect(water?.caseStudy.chunks.map((chunk) => chunk.id)).toEqual([
+      "leakage-analysis-history",
+      "outage-pipe-trace",
+      "finance-forecast-sql",
+      "diagram-table-restore",
+    ]);
+  });
+
+  it("상·하수도 사례 글에 도메인 오용 표현과 원본 코드와 다른 주장이 없다", () => {
+    const text = JSON.stringify(water);
+    expect(text).not.toMatch(/관망 해석|수리해석|국제 표준을 구현|누수 탐지/);
+    // 재정수지: 분석 건 번호가 NULL로 고정돼 수정값·지정 물가상승률이 계산에 쓰이지 않고, 재계산은 고친 값을 지운다.
+    expect(text).not.toMatch(
+      /덮어써지지 않습니다|계산값보다 앞세|분석 건에 지정한 값/,
+    );
+    // 누수량: 0.02를 곱하는 입력은 관로연장이 아니라 상수관 개수 컬럼이다.
+    expect(text).not.toContain("0.02 × 관로연장");
   });
 
   it("아카이브 부제는 45자 이하다", () => {
@@ -52,19 +85,28 @@ describe("프로젝트 데이터", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("법무관리 프로젝트의 덩어리에 배포와 인증 흐름 도식이 연결되어 있다", () => {
-    const legal = getCaseStudies().find(
-      (project) => project.id === "enterprise-legal-management",
-    );
-    const figureIds = legal?.caseStudy.chunks.flatMap((chunk) =>
+  it.each([
+    [
+      "enterprise-legal-management",
+      [
+        "fsd-boundary-check",
+        "blue-green-deploy",
+        "bff-auth-flow",
+        "msw-mock-switch",
+      ],
+    ],
+    ["water-sewage-management", ["diagram-table-restore"]],
+  ])("%s 프로젝트의 그림이 연결된 덩어리", (id, expected) => {
+    const figureIds = getCaseStudyById(id)?.caseStudy.chunks.flatMap((chunk) =>
       chunk.figure ? [chunk.id] : [],
     );
-    expect(figureIds).toEqual([
-      "fsd-boundary-check",
-      "blue-green-deploy",
-      "bff-auth-flow",
-      "msw-mock-switch",
-    ]);
+    expect(figureIds).toEqual(expected);
+  });
+
+  it("공개 저장소의 프로젝트·경력 글에 주소·IP·키·비공개 자료 언급이 없다", () => {
+    expect(JSON.stringify([PROJECTS_DATA, EXPERIENCES_DATA])).not.toMatch(
+      /https?:\/\/|\b\d{1,3}(\.\d{1,3}){3}\b|appkey|api[_-]?key|career|감리|이력서/i,
+    );
   });
 
   it("모든 프로젝트와 경력에서 '채용관리솔루션' 표기를 쓴다", () => {
@@ -91,10 +133,10 @@ describe("경력 데이터", () => {
     expect([...jobs].sort()).toEqual(["QA", "백엔드 개발", "프론트엔드 개발"]);
   });
 
-  it("경력·프로젝트·프로필 문구는 '프론트엔드'로 표기한다", () => {
-    expect(
-      JSON.stringify([EXPERIENCES_DATA, PROJECTS_DATA, PROFILE]),
-    ).not.toContain("프런트엔드");
+  it("경력·프로젝트·프로필 문구는 '프론트엔드'·'프론트엔드·백엔드'로 표기한다", () => {
+    const text = JSON.stringify([EXPERIENCES_DATA, PROJECTS_DATA, PROFILE]);
+    expect(text).not.toContain("프런트엔드");
+    expect(text).not.toContain("풀스택");
   });
 
   it("닷 경력에 초기 로딩 1분 이상 → 1초로 단축한 문장이 있다", () => {

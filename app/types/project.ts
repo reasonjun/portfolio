@@ -16,6 +16,10 @@ export type ChunkId =
   | "a11y-export-check"
   | "first-load-lcp"
   | "fabric-group-batch-add"
+  | "leakage-analysis-history"
+  | "finance-forecast-sql"
+  | "outage-pipe-trace"
+  | "diagram-table-restore"
   | "barcode-scan-state-check"
   | "work-order-merge-check"
   | "machine-plan-drag-drop";
