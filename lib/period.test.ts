@@ -33,8 +33,7 @@ describe("getTotalPeriod", () => {
       EXPERIENCES_DATA.map((exp) => [exp.id, getTotalPeriod(exp.period)]),
     );
     expect(totals).toEqual({
-      "kidaristudio-qa": null,
-      "kidaristudio-backoffice": "1년 1개월",
+      "kidaristudio-backoffice": null,
       "freelancer-promo-live": "1개월",
       "freelancer-saramin": "4개월",
       dot: "2년 1개월",

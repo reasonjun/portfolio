@@ -130,7 +130,7 @@ describe("경력 데이터", () => {
     const jobs = new Set(
       EXPERIENCES_DATA.flatMap((experience) => experience.jobs),
     );
-    expect([...jobs].sort()).toEqual(["QA", "백엔드 개발", "프론트엔드 개발"]);
+    expect([...jobs].sort()).toEqual(["백엔드 개발", "프론트엔드 개발"]);
   });
 
   it("경력·프로젝트·프로필 문구는 '프론트엔드'·'프론트엔드·백엔드'로 표기한다", () => {

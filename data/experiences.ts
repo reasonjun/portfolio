@@ -2,21 +2,11 @@ import type { Experience } from "@/app/types/experience";
 
 export const EXPERIENCES_DATA: Experience[] = [
   {
-    id: "kidaristudio-qa",
-    company: "(주)키다리스튜디오",
-    period: "2026. 11.~재직 중",
-    isActive: true,
-    position: "품질개선팀·매니저",
-    jobs: ["QA"],
-    tagline: "웹툰·웹소설 플랫폼을 운영하는 콘텐츠 회사",
-    duties: ["테스트 케이스 작성, 결함 분석"],
-  },
-  {
     id: "kidaristudio-backoffice",
     company: "(주)키다리스튜디오",
-    period: "2025. 10.~2026. 10.",
-    isActive: false,
-    position: "백오피스개발팀·매니저",
+    period: "2025. 10.~재직 중",
+    isActive: true,
+    position: "매니저",
     jobs: ["프론트엔드 개발"],
     tagline: "웹툰·웹소설 플랫폼을 운영하는 콘텐츠 회사",
     duties: [
@@ -43,7 +33,7 @@ export const EXPERIENCES_DATA: Experience[] = [
     isActive: false,
     jobs: ["프론트엔드 개발", "백엔드 개발"],
     tagline:
-      "에이전시 외주로 글로벌 가전 브랜드 프로모션 라이브 방송 페이지 개발",
+      "에이전시 외주로 글로벌 가전 브랜드 라이브 커머스 프로모션 페이지 개발",
     duties: [
       "방송마다 PHP 페이지를 복사해 쓰던 구조를 Next.js 모노레포(앱 여섯 개·공유 패키지 네 개)로 전환",
       "사전알림·기대평을 운영자가 직접 확인하는 백오피스 화면 개발",
@@ -72,7 +62,8 @@ export const EXPERIENCES_DATA: Experience[] = [
     isActive: false,
     position: "R&D SW·주임연구원",
     jobs: ["프론트엔드 개발", "백엔드 개발"],
-    tagline: "시각장애인용 점자 디스플레이와 연동되는 웹·앱 서비스를 만드는 회사",
+    tagline:
+      "시각장애인용 점자 디스플레이와 연동되는 웹·앱 서비스를 만드는 회사",
     duties: [
       "Vue 3 / TypeScript 기반 웹 서비스 프론트엔드 아키텍처 설계·개발",
       "초기 로딩 1분 이상 → 1초로 단축(운영 빌드 설정 수정·번들 분할·컴포넌트 지연 로딩·CDN/인프라 개선)",
