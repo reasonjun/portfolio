@@ -1,0 +1,49 @@
+<mxfile host="Electron">
+  <diagram id="machine-plan-drag-drop" name="page">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="780" pageHeight="600" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="rounded=0;html=1;align=left;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=none;fillColor=#F0F0F0;fontFamily=Noto Sans KR;" value="1. 화면: 목록 사이로 끌어 놓기" vertex="1">
+          <mxGeometry height="26" width="750" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="t" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="가공 대상 목록&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;배정할 가공 건&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="200" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="설비 A 목록&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;설비별 그리드&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="320" x="420" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="설비 B 목록&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;설비별 그리드&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="320" x="420" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="t" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="m1" value="배정">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="m1" style="startArrow=none;endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="m2" value="설비 변경">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=15;fontColor=#444444;fontFamily=Noto Sans KR;" value="설비 영역은 설비 정보의 행·열 위치로 생성&lt;br&gt;목록에서 빼면 배정 해제&lt;br&gt;설비마다 건수와 예상 시간 합계 표시" vertex="1">
+          <mxGeometry height="74" width="360" x="10" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="rounded=0;html=1;align=left;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=none;fillColor=#F0F0F0;fontFamily=Noto Sans KR;" value="2. 저장: 그리드 이벤트를 요청으로 변환" vertex="1">
+          <mxGeometry height="26" width="750" x="0" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="ev" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="추가·삭제 이벤트&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;이동은 삭제와 추가&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="220" x="10" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="sv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="서버&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;이전 배정은 삭제 표시&lt;br&gt;새 배정을 저장&lt;/span&gt;" vertex="1">
+          <mxGeometry height="78" width="220" x="320" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="re" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="화면 갱신&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;설비 목록 재조회&lt;br&gt;대기 목록은 그 행만&lt;/span&gt;" vertex="1">
+          <mxGeometry height="78" width="160" x="590" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="ev" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="sv" value="저장">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="sv" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="re" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

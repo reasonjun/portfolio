@@ -1,0 +1,46 @@
+<mxfile host="Electron">
+  <diagram id="barcode-scan-state-check" name="page">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="780" pageHeight="600" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="rounded=0;html=1;align=left;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=none;fillColor=#F0F0F0;fontFamily=Noto Sans KR;" value="1. 스캔하면 처리하기 전에 서버에서 검사" vertex="1">
+          <mxGeometry height="26" width="750" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="바코드 스캔&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;확정 또는 전환&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="200" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="최신 도면&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;삭제되지 않은 바코드&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="200" x="280" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="주문 확정&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;확정 전이면 중단&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="190" x="550" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="a" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="b" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="rounded=0;html=1;align=left;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=none;fillColor=#F0F0F0;fontFamily=Noto Sans KR;" value="2. 처리 유형에 따라 추가 검사" vertex="1">
+          <mxGeometry height="26" width="750" x="0" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="f" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="가공 확정&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;이미 확정한 도면, 외주 건&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="355" x="10" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="g" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="외주 전환&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;주문 확정 상태, 중복 전환, 출고&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="355" x="385" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="rounded=0;html=1;align=left;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=none;fillColor=#F0F0F0;fontFamily=Noto Sans KR;" value="3. 결과" vertex="1">
+          <mxGeometry height="26" width="750" x="0" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="모두 통과&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;요청한 처리를 진행&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="355" x="10" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="no" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="하나라도 걸림&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;처음 걸린 이유를 알리고 중단&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="355" x="385" y="294" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,58 @@
+<mxfile host="Electron">
+  <diagram id="work-order-merge-check" name="page">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="780" pageHeight="600" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="rounded=0;html=1;align=left;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=none;fillColor=#F0F0F0;fontFamily=Noto Sans KR;" value="1. 확인: 저장하기 전에 병합할 수 있는지 검사" vertex="1">
+          <mxGeometry height="26" width="750" x="0" y="0" as="geometry" />
+        </mxCell>
+        <mxCell id="a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="병합 대상 선택&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;작업 지시 여러 건&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="200" x="10" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="서버: 건마다 진행 이력 확인&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;주문 상태·외주 확정·소재&lt;br&gt;CAM·가공·검사&lt;/span&gt;" vertex="1">
+          <mxGeometry height="78" width="420" x="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="a" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="b" value="CHECK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="걸리면 이유를 알리고 중단" vertex="1">
+          <mxGeometry height="40" width="420" x="320" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="b" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="x" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="rounded=0;html=1;align=left;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=none;fillColor=#F0F0F0;fontFamily=Noto Sans KR;" value="2. 통과하면 기준 작업 지시를 선택" vertex="1">
+          <mxGeometry height="26" width="750" x="0" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="조립·파트 구성 비교&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;함께 고르면 파트 수 확인&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="300" x="10" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;fillColor=#FFFFFF;arcSize=14;fontFamily=Noto Sans KR;" value="기준 1건 선택&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;팝업 그리드에서 하나만 체크&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="300" x="440" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="c" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="s" value="일치">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="rounded=0;html=1;align=left;spacingLeft=8;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=none;fillColor=#F0F0F0;fontFamily=Noto Sans KR;" value="3. 저장" vertex="1">
+          <mxGeometry height="26" width="750" x="0" y="336" as="geometry" />
+        </mxCell>
+        <mxCell id="m" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="주문 연결 이동&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;기준 작업 지시 아래로&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="220" x="10" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="n" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="출고 바코드&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;새로 발급&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="220" x="265" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="o" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fontColor=#111111;strokeColor=#111111;strokeWidth=2;fillColor=#E8E8E8;arcSize=14;fontFamily=Noto Sans KR;" value="합쳐진 건&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:16px&quot;&gt;삭제 표시&lt;/span&gt;" vertex="1">
+          <mxGeometry height="56" width="220" x="520" y="376" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="m" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="n" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n" style="endArrow=block;endFill=1;html=1;strokeColor=#111111;fontColor=#111111;fontSize=15;labelBackgroundColor=#FFFFFF;fontFamily=Noto Sans KR;" target="o" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

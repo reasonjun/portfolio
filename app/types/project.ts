@@ -15,7 +15,10 @@ export type ChunkId =
   | "ckeditor-virtual-scroll"
   | "a11y-export-check"
   | "first-load-lcp"
-  | "fabric-group-batch-add";
+  | "fabric-group-batch-add"
+  | "barcode-scan-state-check"
+  | "work-order-merge-check"
+  | "machine-plan-drag-drop";
 
 export interface ChunkSection {
   // 짧은 글. PDF와 웹 사례 페이지가 같이 쓴다. 3개 이상을 기본으로 쓴다. 자세한 글에 근거가 모자란 칸은 예외다.

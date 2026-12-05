@@ -11,7 +11,7 @@ import {
 } from "./projects";
 
 describe("프로젝트 데이터", () => {
-  it("사례가 있는 프로젝트 7개가 데이터 순서대로 있다", () => {
+  it("사례가 있는 프로젝트 8개가 데이터 순서대로 있다", () => {
     expect(getCaseStudies().map((project) => project.id)).toEqual([
       "enterprise-legal-management",
       "external-settlement-system",
@@ -20,6 +20,7 @@ describe("프로젝트 데이터", () => {
       "design-system",
       "wysiwyg-editor",
       "tactile-graphics-editor",
+      "web-based-mes",
     ]);
   });
 
